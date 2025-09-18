@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>HACKED — مجرد مقلب</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Rubik:wght@300;700;900&display=swap');
+  :root{
+    --bg:#000000;        /* أسود */
+    --accent:#e60000;    /* أحمر قوي */
+    --white:#ffffff;     /* أرقام ونص خفيف */
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:var(--bg);
+    font-family:"Rubik",system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+    color:var(--white);
+    padding:24px;
+  }
+
+  .card{
+    width:min(1200px,98%);
+    border-radius:12px;
+    padding:36px;
+    background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));
+    box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+    text-align:center;
+    border:4px solid rgba(230,0,0,0.08);
+  }
+
+  .title{
+    font-size:140px;          /* HACKED أكبر بكثير */
+    line-height:0.9;
+    font-weight:900;
+    letter-spacing:10px;
+    color:var(--accent);
+    margin:0 0 8px 0;
+    text-transform:uppercase;
+    text-shadow: 0 14px 60px rgba(230,0,0,0.14);
+  }
+
+  .subtitle{
+    margin:0 0 18px 0;
+    color:rgba(255,255,255,0.85);
+    font-size:16px;
+  }
+
+  .counter-wrap{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:20px;
+    margin-bottom:18px;
+  }
+
+  .counter{
+    background:transparent;
+    padding:26px 40px;
+    border-radius:10px;
+    min-width:420px;
+    border:2px solid rgba(230,0,0,0.12);
+  }
+
+  .counter .label{
+    font-size:13px;
+    color:rgba(255,255,255,0.8);
+    margin-bottom:6px;
+  }
+  .counter .num{
+    font-size:72px;
+    font-weight:900;
+    color:var(--white);      /* أرقام بيضاء */
+    letter-spacing:3px;
+    height:78px;
+    overflow:hidden;
+  }
+
+  .log{
+    max-height:120px;
+    overflow:auto;
+    margin-top:12px;
+    text-align:left;
+    font-family:monospace;
+    font-size:13px;
+    color:rgba(255,255,255,0.78);
+    background:rgba(255,255,255,0.02);
+    padding:12px;
+    border-radius:8px;
+    border:1px solid rgba(230,0,0,0.06);
+  }
+
+  .actions{
+    margin-top:18px;
+    display:flex;
+    gap:12px;
+    justify-content:center;
+  }
+  button{
+    border:0;
+    padding:12px 18px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:800;
+    font-size:14px;
+  }
+  .btn-reveal{
+    background:var(--accent);
+    color:var(--white);
+    box-shadow: 0 8px 24px rgba(230,0,0,0.18);
+  }
+  .btn-muted{
+    background:transparent;
+    color:var(--white);
+    border:1px solid rgba(255,255,255,0.06);
+  }
+
+  .reveal{
+    margin-top:18px;
+    display:none;
+    gap:12px;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+  }
+  .reveal.show{display:flex}
+  .reveal p{margin:0;color:var(--white);font-weight:700}
+  .emoji{font-size:56px}
+
+  @media (max-width:1100px){
+    .title{font-size:96px}
+    .counter .num{font-size:56px;height:64px}
+  }
+  @media (max-width:700px){
+    .title{font-size:56px}
+    .counter .num{font-size:44px;height:52px}
+    .counter{min-width:220px;padding:18px}
+  }
+</style>
+</head>
+<body>
+  <div class="card" role="main" aria-live="polite">
+    <h1 class="title">HACKED</h1>
+    <p class="subtitle">TAKING PHOTOS FROM SNAPCHAT APP 
+        
+    </p>
+
+    <div class="counter-wrap" aria-hidden="true">
+      <div class="counter" aria-label=" In progress ">
+        <div class="label">  </div>
+        <div class="num" id="counter">1,000</div>
+        <div class="log" id="log">
+          [INFO]  start taking photos from iPhone...
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn-reveal" id="revealBtn">  CLICK HERE TO END</button>
+    </div>
+
+    <div class="reveal" id="revealCard" role="status" aria-live="polite">
+      <div class="emoji">😋🌚</div>
+      <p>Im just kidding baby  </p>
+      <p style="font-size:13px;color:rgba(255,255,255,0.8)">FUCK U THO 
+
+      </p>
+    </div>
+  </div>
+
+<script>
+(function(){
+  const counterEl = document.getElementById('counter');
+  const logEl = document.getElementById('log');
+  const revealBtn = document.getElementById('revealBtn');
+  const stopBtn = document.getElementById('stopBtn');
+  const revealCard = document.getElementById('revealCard');
+
+  let value = 1000;
+  let running = true;
+  let step = 4;        // زيادة مبدئية للسرعة
+  const MAX = 2500;    // الحد الأقصى المطلوب
+  let intervalId = null;
+
+  function format(n){
+    return n.toLocaleString('en-US');
+  }
+
+  function appendLog(txt){
+    logEl.innerText += "\n" + txt;
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+
+  function tick(){
+    // إذا وصل للحد الأقصى، نوقف
+    if(value >= MAX){
+      value = MAX;
+      counterEl.textContent = format(value);
+      appendLog(`[${new Date().toLocaleTimeString()}] : ${format(MAX)}`);
+      running = false;
+      clearInterval(intervalId);
+      return;
+    }
+
+    // زيادة متغيرة لمظهر "واقعي" ودرامي
+    const jitter = Math.random() < 0.12 ? Math.floor(Math.random()*40 + 20) : Math.floor(Math.random()*6 + 1);
+    value += step + jitter;
+    if(value > MAX) value = MAX;
+
+    counterEl.textContent = format(value);
+
+    // سجلات صغيرة متفرقة لتأثير المسح
+    if(Math.random() < 0.35){
+      const actions = [
+        'scanning gallery...','analyzing metadata...','indexing images...','syncing...',
+        'compressing thumbnails...','updating index...'
+      ];
+      appendLog(`[${new Date().toLocaleTimeString()}] ${actions[Math.floor(Math.random()*actions.length)]}`);
+    }
+
+    // جعل الزيادة تتسارع قليلاً مع الوقت
+    if(Math.random() < 0.03 && step < 60) step += 2;
+  }
+
+  function startInterval(){
+    if(intervalId) clearInterval(intervalId);
+    // سرعة التحديث: كل 60ms تقريبًا لزيادة مرئية سريعة
+    intervalId = setInterval(() => {
+      if(running) tick();
+    }, 60);
+  }
+
+  // بدء العداد بعد توقف بسيط
+  setTimeout(() => {
+    running = true;
+    startInterval();
+  }, 500);
+
+  // أزرار
+  revealBtn.addEventListener('click', function(){
+    running = false;
+    clearInterval(intervalId);
+    revealCard.classList.add('show');
+    appendLog(`[${new Date().toLocaleTimeString()}] .`);
+  });
+
+  stopBtn.addEventListener('click', function(){
+    running = !running;
+    stopBtn.textContent = running ? 'إيقاف / استئناف العداد' : 'إيقاف / استئناف العداد';
+    if(running){
+      startInterval();
+    } else {
+      clearInterval(intervalId);
+    }
+  });
+
+})();
+</script>
+</body>
+</html>
